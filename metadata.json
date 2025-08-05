@@ -1,0 +1,5 @@
+{
+  "name": "Serilog Log Viewer",
+  "description": "An application to parse, view, and filter Serilog log files. Paste log content or upload a file to get a structured, filterable view of your logs.",
+  "requestFramePermissions": []
+}
