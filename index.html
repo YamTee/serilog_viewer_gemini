@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Serilog Log Viewer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,500;8..144,700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      :root {
+        /* Expressive Dark Theme */
+        --md-sys-color-primary: #C58FFF;
+        --md-sys-color-on-primary: #2D0054;
+        --md-sys-color-primary-container: #440076;
+        --md-sys-color-on-primary-container: #EAD6FF;
+        --md-sys-color-secondary: #E3B5DD;
+        --md-sys-color-on-secondary: #432740;
+        --md-sys-color-secondary-container: #5C3E57;
+        --md-sys-color-on-secondary-container: #FFD6F6;
+        --md-sys-color-tertiary: #FFB1C8;
+        --md-sys-color-on-tertiary: #5E112F;
+        --md-sys-color-tertiary-container: #7A2945;
+        --md-sys-color-on-tertiary-container: #FFD9E2;
+        --md-sys-color-error: #F2B8B5;
+        --md-sys-color-on-error: #601410;
+        --md-sys-color-error-container: #8C1D18;
+        --md-sys-color-on-error-container: #F9DEDC;
+        --md-sys-color-background: #141218;
+        --md-sys-color-on-background: #E7E0E8;
+        --md-sys-color-surface: #141218;
+        --md-sys-color-on-surface: #E7E0E8;
+        --md-sys-color-surface-variant: #4B4450;
+        --md-sys-color-on-surface-variant: #CEC3D0;
+        --md-sys-color-outline: #968D9A;
+        --md-sys-color-outline-variant: #4B4450;
+        --md-sys-color-shadow: #000000;
+        --md-sys-color-scrim: #000000;
+        --md-sys-color-inverse-surface: #E6E1E5;
+        --md-sys-color-inverse-on-surface: #313033;
+        --md-sys-color-inverse-primary: #7934C7;
+        
+        --md-sys-color-success: #A5D6A7;
+        --md-sys-color-on-success: #1B5E20;
+        --md-sys-color-success-container: #2E7D32;
+        --md-sys-color-on-success-container: #C8E6C9;
+        --md-sys-color-warning: #FFD54F;
+        --md-sys-color-on-warning: #423000;
+        --md-sys-color-warning-container: #785900;
+        --md-sys-color-on-warning-container: #FFECB3;
+      }
+      body {
+        font-family: 'Roboto Flex', sans-serif;
+        color-scheme: dark;
+      }
+      /* Custom Scrollbar Styles */
+      ::-webkit-scrollbar {
+        width: 12px;
+        height: 12px;
+      }
+      ::-webkit-scrollbar-track {
+        background: var(--md-sys-color-surface-variant);
+        border-radius: 10px;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: var(--md-sys-color-outline);
+        border-radius: 10px;
+        border: 3px solid var(--md-sys-color-surface-variant);
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: var(--md-sys-color-primary);
+      }
+    </style>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              'primary': 'var(--md-sys-color-primary)',
+              'on-primary': 'var(--md-sys-color-on-primary)',
+              'primary-container': 'var(--md-sys-color-primary-container)',
+              'on-primary-container': 'var(--md-sys-color-on-primary-container)',
+              'secondary': 'var(--md-sys-color-secondary)',
+              'on-secondary': 'var(--md-sys-color-on-secondary)',
+              'secondary-container': 'var(--md-sys-color-secondary-container)',
+              'on-secondary-container': 'var(--md-sys-color-on-secondary-container)',
+              'tertiary': 'var(--md-sys-color-tertiary)',
+              'on-tertiary': 'var(--md-sys-color-on-tertiary)',
+              'tertiary-container': 'var(--md-sys-color-tertiary-container)',
+              'on-tertiary-container': 'var(--md-sys-color-on-tertiary-container)',
+              'error': 'var(--md-sys-color-error)',
+              'on-error': 'var(--md-sys-color-on-error)',
+              'error-container': 'var(--md-sys-color-error-container)',
+              'on-error-container': 'var(--md-sys-color-on-error-container)',
+              'background': 'var(--md-sys-color-background)',
+              'on-background': 'var(--md-sys-color-on-background)',
+              'surface': 'var(--md-sys-color-surface)',
+              'on-surface': 'var(--md-sys-color-on-surface)',
+              'surface-variant': 'var(--md-sys-color-surface-variant)',
+              'on-surface-variant': 'var(--md-sys-color-on-surface-variant)',
+              'outline': 'var(--md-sys-color-outline)',
+              'outline-variant': 'var(--md-sys-color-outline-variant)',
+              'shadow': 'var(--md-sys-color-shadow)',
+              'scrim': 'var(--md-sys-color-scrim)',
+              'inverse-surface': 'var(--md-sys-color-inverse-surface)',
+              'inverse-on-surface': 'var(--md-sys-color-inverse-on-surface)',
+              'inverse-primary': 'var(--md-sys-color-inverse-primary)',
+              'success': 'var(--md-sys-color-success)',
+              'on-success': 'var(--md-sys-color-on-success)',
+              'success-container': 'var(--md-sys-color-success-container)',
+              'on-success-container': 'var(--md-sys-color-on-success-container)',
+              'warning': 'var(--md-sys-color-warning)',
+              'on-warning': 'var(--md-sys-color-on-warning)',
+              'warning-container': 'var(--md-sys-color-warning-container)',
+              'on-warning-container': 'var(--md-sys-color-on-warning-container)',
+            },
+            borderRadius: {
+              'xl': '16px',
+              '2xl': '28px',
+            },
+          }
+        }
+      }
+    </script>
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.1.1",
+    "react-dom/client": "https://esm.sh/react-dom@^19.1.1/client",
+    "react-dom/": "https://esm.sh/react-dom@^19.1.1/",
+    "react/": "https://esm.sh/react@^19.1.1/"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body class="bg-background text-on-surface">
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
